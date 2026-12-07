@@ -29,6 +29,16 @@
       gtag('js', new Date());
 
       gtag('config', 'AW-17847156788');
+
+      // GA4 pickup-completion proxy: fires only on the production hostname,
+      // only on this /thank-you page, right after Formspree accepts a pickup
+      // request. Marked as a key event in GA4 property 515827425 (G-Q1C0556XXW).
+      // Formspree form xzdekbzd stays the source of truth for request counts;
+      // GA4 page_view stays with GTM (send_page_view:false prevents duplicates).
+      if (window.location.hostname === 'superthriftdeals.org') {
+        gtag('config', 'G-Q1C0556XXW', { send_page_view: false });
+        gtag('event', 'pickup_request_complete');
+      }
     </script>
 </head>
 <body>
