@@ -69,7 +69,7 @@ html {
 #byram-location,
 #contact,
 #schedule-pickup {
-    scroll-margin-top: 100px;
+    scroll-margin-top: 150px;
 }
 
 /* Local city landing pages */
@@ -304,11 +304,58 @@ body {
     font-size: 0.9rem;
 }
 
+/* Keep both high-intent paths visible on phones without changing form behavior. */
+.mobile-path-nav {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.625rem;
+    position: sticky;
+    top: 82px;
+    z-index: 999;
+    padding: 0.625rem max(var(--space-sm), calc((100vw - 1200px) / 2));
+    background: var(--white);
+    box-shadow: var(--shadow-sm);
+}
+
+.mobile-path-link {
+    display: inline-flex;
+    min-height: 48px;
+    align-items: center;
+    justify-content: center;
+    padding: 0.6rem 0.75rem;
+    border: 2px solid var(--primary);
+    border-radius: var(--radius-full);
+    color: var(--primary);
+    font-size: 0.95rem;
+    font-weight: 700;
+    line-height: 1.2;
+    text-align: center;
+    text-decoration: none;
+}
+
+.mobile-path-donate {
+    background: var(--primary);
+    color: var(--white);
+}
+
+.mobile-path-shop {
+    border-color: var(--secondary);
+    color: var(--secondary);
+}
+
+.mobile-path-link:focus-visible {
+    outline: 3px solid var(--secondary);
+    outline-offset: 3px;
+}
+
 @media (min-width: 768px) {
     .main-nav {
         display: flex;
     }
     .mobile-phone-btn {
+        display: none;
+    }
+    .mobile-path-nav {
         display: none;
     }
     .logo-img {
