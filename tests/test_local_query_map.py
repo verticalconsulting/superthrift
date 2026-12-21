@@ -112,12 +112,13 @@ check("home: sections intact", all(
 privacy = page("privacy-policy.html")
 check("privacy: H1 unchanged", "MERCY HOUSE ATC PRIVACY POLICY" in privacy)
 sitemap = page("sitemap.xml")
-check("sitemap: five entries including donate", sitemap.count("<loc>") == 5)
+check("sitemap: six entries including local store guide", sitemap.count("<loc>") == 6)
 for loc in (
     "https://superthriftdeals.org/",
     "https://superthriftdeals.org/pearl-thrift-store.html",
     "https://superthriftdeals.org/byram-thrift-store.html",
     "https://superthriftdeals.org/privacy-policy.html",
+    "https://superthriftdeals.org/jackson-thrift-stores",
 ):
     check(f"sitemap: entry {loc}", f"<loc>{loc}</loc>" in sitemap)
 check("form: transport preserved",
